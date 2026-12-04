@@ -8580,9 +8580,35 @@
 %    \end{macrocode}
 %
 % \begin{macro}{\@adddotafter}
-%   Add punctuation after a sectioning command
+%   Add punctuation after a run-in heading.  A punctuation mark after a
+%   capital letter can leave the space factor at 1000, so also check the
+%   heading text for terminal punctuation.
 %    \begin{macrocode}
-\def\@adddotafter#1{#1\@addpunct{.}}
+\ExplSyntaxOn
+\tl_new:N \l__acm_heading_text_tl
+\cs_new_protected:Npn \__acm_strip_heading_format:N #1
+  {
+    % Remove innermost wrappers from a copy of the heading without
+    % expanding commands. Keep the printed argument of \texorpdfstring.
+    \regex_replace_all:nnNT
+      {
+        \c{label} \cB. [^\{\}]* \cE.
+        | \c{emph|textit|textbf|textmd|textnormal|textsc|textsf|textsl|texttt|textup}
+          \cB. ([^\{\}]*) \cE.
+        | \c{texorpdfstring} \cB. ([^\{\}]*) \cE. \cB. [^\{\}]* \cE.
+      }
+      { \1 \2 } #1
+      { \__acm_strip_heading_format:N #1 }
+  }
+\cs_set_protected:Npn \@adddotafter #1
+  {
+    #1
+    \tl_set:Nn \l__acm_heading_text_tl {#1}
+    \__acm_strip_heading_format:N \l__acm_heading_text_tl
+    \regex_match:nVF { [.!?] \s* \Z } \l__acm_heading_text_tl
+      { \@addpunct{.} }
+  }
+\ExplSyntaxOff
 %    \end{macrocode}
 %
 % \end{macro}
