@@ -59,6 +59,7 @@ ENTRY
         bookpages     % UTAH
         numpages
         lastaccessed  % UTAH: used only for @Misc{...}
+        urldate
         coden         % UTAH
         isbn          % UTAH
         isbn-13       % UTAH
@@ -758,7 +759,7 @@ FUNCTION { output.eprint } %
 %
 FUNCTION { output.url } % UTAH
 { % return with stack untouched
-  % output URL and associated lastaccessed fields
+  % output URL and its access date
   doi empty.or.unknown distinctURL empty.or.zero not or
   {
     url empty.or.unknown
@@ -774,8 +775,12 @@ FUNCTION { output.url } % UTAH
 
           "\showURL{%" writeln
           lastaccessed empty.or.unknown
-            { "" }
-            { "Retrieved " lastaccessed * " from " * }
+            { urldate }
+            { lastaccessed }
+          if$
+          duplicate$ empty.or.unknown
+            { pop$ "" }
+            { "Retrieved " swap$ * " from " * }
           if$
           "\tempurl" *
 	  archived empty.or.unknown
