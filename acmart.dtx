@@ -1100,8 +1100,9 @@
 %
 % The parameter |printacmref| specifies whether to print the ACM
 % bibliographic entry (default), or not.  Note that this entry is
-% required for all articles over one page in length, and is optional
-% for one-page articles (abstracts).
+% required for all published articles over one page in length, and is
+% optional for one-page articles (abstracts). The |review| and
+% |anonymous| options suppress the missing-entry warning.
 %
 % \begin{table}
 %   \centering
@@ -5841,14 +5842,19 @@
 %
 % \changes{1.66}{2019/12/18}{Added warning for longer papers}
 %    \begin{macrocode}
-\AtEndDocument{\if@ACM@nonacm\else\if@ACM@printacmref\else
-  \ifnum\getrefnumber{TotPages}>1\relax
-  \ClassWarningNoLine{\@classname}{%
-    ACM reference format is mandatory \MessageBreak
-    for papers over one page. \MessageBreak
-    Please add printacmref=true to the \MessageBreak
-    \string\settopmatter\space command.}%
-  \fi\fi\fi}
+\AtEndDocument{%
+  \if@ACM@nonacm\else
+  \if@ACM@review\else
+  \if@ACM@anonymous\else
+  \if@ACM@printacmref\else
+    \ifnum\getrefnumber{TotPages}>1\relax
+      \ClassWarningNoLine{\@classname}{%
+        ACM reference format is mandatory \MessageBreak
+        for papers over one page. \MessageBreak
+        Please add printacmref=true to the \MessageBreak
+        \string\settopmatter\space command.}%
+    \fi
+  \fi\fi\fi\fi}
 %    \end{macrocode}
 %
 % \end{macro}
