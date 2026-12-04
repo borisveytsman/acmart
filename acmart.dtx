@@ -5354,17 +5354,19 @@
 % \changes{v1.15}{2016/06/25}{Introduced macro}
 % \changes{v1.76}{2021/03/15}{Added code for orcid links}
 % \changes{2.13}{2025/01/15}{Protected orchidcite against uppercasing} 
-%   We redefine the command to typeset the current author
+%   We redefine the command to typeset the current author.
+%   The protected URL prefix remains available when the title is typeset
+%   after a group containing \cs{orcid} has ended.
 %    \begin{macrocode}
+\protected\def\@ACM@orcidsite{https://orcid.org/}
 \def\orcid#1{\unskip\ignorespaces%
-  \protected\def\orcidsite{https://orcid.org/}%
   \IfBeginWith{#1}{http}{%
     \expandafter\gdef\csname
         typeset@author\the\num@authors\endcsname##1{%
           \href{#1}{##1}}}{%
     \expandafter\gdef\csname
         typeset@author\the\num@authors\endcsname##1{%
-          \href{\orcidsite#1}{##1}}}}
+          \href{\@ACM@orcidsite#1}{##1}}}}
 %    \end{macrocode}
 %
 % \end{macro}
