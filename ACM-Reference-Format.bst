@@ -2666,6 +2666,8 @@ FUNCTION { periodical }
   format.articletitle "title" output.check
   format.journal.volume.number.day.month.year output
   calc.format.page.count output
+  fin.block
+  output.issue.doi.coden.isxn.lccn.url.eprint.note
   fin.entry
 }
 
