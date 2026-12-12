@@ -2873,7 +2873,9 @@
 %
 %    \begin{macrocode}
 \DeclareOptionX{draft}{\PassOptionsToClass{\CurrentOption}{amsart}}
-\DeclareOptionX{*}{\PassOptionsToClass{\CurrentOption}{amsart}}
+\DeclareOptionX*{%
+  \IfSubStr{\expandafter\detokenize\expandafter{\CurrentOption}}{=}{}{%
+    \PassOptionsToClass{\CurrentOption}{amsart}}}
 \ProcessOptionsX
 \ClassInfo{\@classname}{Using format \ACM@format, number \ACM@format@nr}
 %    \end{macrocode}
