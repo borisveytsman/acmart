@@ -741,10 +741,11 @@
 % \end{verbatim}
 %
 %  \DescribeMacro{\correspondingauthor}%
-% The command \cs{correspondingauthor} after an author's name marks
-% the corresponding author.  Note that there could be no more than one
-% corresponding author.  Make sure that you have the email of the
-% author entered.  
+% Use \cs{correspondingauthor} after an author's name to mark that
+% author in the published paper.  This mark is optional.  Outside
+% anonymous mode, using the command more than once raises a class error.
+% Include the marked author's email address.  The contact for ACM's
+% rights and production workflow is designated separately.
 %
 % \DescribeMacro{\thanks}%
 % Like |amsart| (and unlike standard \LaTeX{}), we allow
