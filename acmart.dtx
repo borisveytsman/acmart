@@ -4053,6 +4053,7 @@
 % \changes{v2.13}{2025/01/11}{Added mathcal in unicode mode}%
 % \changes{v2.13}{2025/01/11}{Added mathcal in unicode mode}%
 % \changes{v2.15}{2025/08/21}{Added symbols in unicode mode}%
+% Latin Modern supplies \cs{bigtimes}, which Libertinus Math lacks.
 % We use Libertine throughout.
 %    \begin{macrocode}
 \if@ACM@newfonts
@@ -4060,7 +4061,7 @@
     \RequirePackage{amssymb}
     \RequirePackage{unicode-math}
     \setmathfont[Scale=MatchUppercase]{LibertinusMath-Regular.otf}
-    \setmathfont{latinmodern-math.otf}[range={cal}]
+    \setmathfont{latinmodern-math.otf}[range={cal,\bigtimes}]
     \RequirePackage[tt=false]{libertine}
     \setmonofont[StylisticSet=3]{inconsolata}
   \else
@@ -4068,7 +4069,7 @@
       \RequirePackage{amssymb}
       \RequirePackage{unicode-math}
       \setmathfont[Scale=MatchUppercase]{LibertinusMath-Regular.otf}
-      \setmathfont{latinmodern-math.otf}[range={cal}]
+      \setmathfont{latinmodern-math.otf}[range={cal,\bigtimes}]
       \RequirePackage[tt=false]{libertine}
       \setmonofont[StylisticSet=3]{inconsolata}
     \else
