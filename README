@@ -19,7 +19,7 @@ Version 2.22   2026-11-24
 Version 2.21   2026-11-01
 	       Bibliography change: ISBN is now shown if present
 	       (thanks to Dirk Beyer)
-	       Only one author can be a corresponding author
+	       The corresponding author mark is optional and limited to one author
 	       Documentation changes
 	       All samples are now tagged
 	       
