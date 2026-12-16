@@ -7683,7 +7683,9 @@
 % \changes{v2.06}{2024/04/13}{\cs{streetaddress} and \cs{postcode} now
 % produce warnings}
 % \changes{v2.18}{2026/05/29}{Email is now clickable}
-% Typesetting authors' addresses in the footnote style
+% Typesetting authors' addresses in the footnote style. The first
+% printed field uses the affiliation separator when another affiliation
+% has already been printed for the current author.
 %    \begin{macrocode}
 \def\@mkauthorsaddresses{%
   \ifnum\num@authors>1\relax
@@ -7697,13 +7699,28 @@
   authors' postal addresses.  I am ignoring your postal
   code}\unskip\ignorespaces}%
   \def\position##1{\unskip\ignorespaces}%
-  \gdef\@ACM@institution@separator{, }%
-  \def\institution##1{\unskip\@ACM@institution@separator ##1\gdef\@ACM@institution@separator{ and }}%
-  \def\city##1{\unskip, ##1}%
-  \def\state##1{\unskip, ##1}%
-  \renewcommand\department[2][0]{\unskip\@addpunct, ##2}%
-  \def\country##1{\unskip, ##1}%
-  \def\and{\unskip; \gdef\@ACM@institution@separator{, }}%
+  \global\let\@ACM@affiliation@separator\@empty
+  \global\let\@ACM@field@separator\@empty
+  \def\affiliation##1##2{{%
+    \global\let\@ACM@field@separator\@ACM@affiliation@separator
+    ##2%
+    \global\let\@ACM@field@separator\@empty}}%
+  \def\@ACM@address@field##1##2{%
+    \unskip
+    \ifx\@ACM@field@separator\@empty
+      ##1%
+    \else
+      \@ACM@field@separator
+      \global\let\@ACM@field@separator\@empty
+    \fi
+    ##2%
+    \gdef\@ACM@affiliation@separator{ and }}%
+  \def\institution##1{\@ACM@address@field{, }{##1}}%
+  \let\city\institution
+  \let\state\institution
+  \let\country\institution
+  \renewcommand\department[2][0]{\@ACM@address@field{\@addpunct, }{##2}}%
+  \def\and{\unskip; \global\let\@ACM@affiliation@separator\@empty}%
   \def\@author##1{##1}%
   \def\email##1##2{\unskip, \href{mailto:##2}{##2}}%
   \addresses
