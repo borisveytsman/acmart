@@ -1745,7 +1745,10 @@
 % However, if you really need to use URLs, there are two facilities
 % that help to mitigate some problems with the URLs.  The field
 % \path{lastaccessed} gives the date when the given URL was visited
-% and had the information you saw.  Presumably, some service like
+% and had the information you saw.  With BibTeX, \path{urldate}
+% supplies the access date when \path{lastaccessed} is missing, empty,
+% or marked unknown.  BibTeX prints the date as supplied.
+% Presumably, some service like
 % Internet Wayback Machine (\url{https://web.archive.org/}) allows the
 % reader to retrieve this link at the given date.  Moreover, sometimes
 % a page is explicitly archived by this or other service.  In this
