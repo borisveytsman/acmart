@@ -6068,8 +6068,22 @@
 % \cs{@concepts}} 
 %   The parser of the expression |Significance~General~Specific| (we need
 %   |textcomp| for |\textrightarrow|).  Note that |Specific| can be empty!
+%   The arrow separates categories from topics visually. Mark it as a PDF
+%   artifact to keep it out of the formula structure.
 %    \begin{macrocode}
 \def\textrightarrow{$\rightarrow$}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ACM@ccs@arrow
+  {
+    \cs_if_exist:NTF \tag_mc_artifact_group_begin:n
+      {
+        \tag_mc_artifact_group_begin:n { }
+        \textrightarrow
+        \tag_mc_artifact_group_end:
+      }
+      { \textrightarrow }
+  }
+\ExplSyntaxOff
 \def\ccsdesc@parse#1~#2~#3~{%
   \g@addto@macro{\@subject}{#2}%
   \edef\@tempa{|#3|}%
@@ -6089,7 +6103,7 @@
   \fi
   \ifx#3\relax\relax\else
     \expandafter\gdef\csname CCS@Punctuation@#2\endcsname{
-      \textrightarrow\ }%
+      \ACM@ccs@arrow\ }%
     \expandafter\g@addto@macro\expandafter{\csname CCS@Specific@#2\endcsname}{%
      \addtocounter{@concepts}{-1}%
      \ifnum#1>499\textbf{#3}\else
