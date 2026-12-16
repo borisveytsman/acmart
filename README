@@ -2,13 +2,11 @@ This package provides a class for typesetting publications of the
 Association for Computing Machinery.  The package is maintained by
 Boris Veytsman <borisv@lk.net> and released under LPPL 1.3
 
-Your TeX distribution probably includes the latest released version of
-this package.  If you decide to install it yourself, please see the
-Installation section of the User's Guide.
+TeX Live and MiKTeX distribute the released acmart package. See https://ctan.org/pkg/acmart. Run kpsewhich acmart.cls to locate the class file in your TeX installation.
 
-Please note that the version on Github is a development (or
-experimental) version: please download it for testing new features.
-The production version is the one on CTAN and ACM sites.
+The CTAN and GitHub source archives contain acmart.dtx and acmart.ins. To generate acmart.cls, unpack the archive and run latex acmart.ins from the directory containing those files. See the Installation section of the User's Guide for the remaining steps.
+
+Use the GitHub version to test new features. ACM's official Overleaf templates are available at https://www.overleaf.com/gallery/tagged/acm-official.
 
 
 Changes
