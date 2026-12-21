@@ -4167,6 +4167,8 @@
 % to prevent spurious space warnings}
 % \changes{v1.73}{2020/08/23}{Patching minted and minted*
 % to prevent spurious space warnings}
+% The listings package opens its own group for each \cs{lstinputlisting}
+% call. Apply the spacing exception inside that group.
 %    \begin{macrocode}
 \AtBeginEnvironment{figure}{\@Description@presentfalse
   \let\@vspace\@vspace@orig
@@ -4200,10 +4202,13 @@
   \let\@vspacer\@vspacer@orig}
 \AtBeginEnvironment{listing*}{\let\@vspace\@vspace@orig
   \let\@vspacer\@vspacer@orig}
-\AtBeginEnvironment{lstinputlisting}{\let\@vspace\@vspace@orig
-  \let\@vspacer\@vspacer@orig}
-\AtBeginEnvironment{lstinputlisting*}{\let\@vspace\@vspace@orig
-  \let\@vspacer\@vspacer@orig}
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \patchcmd{\lst@InputListing}{\begingroup}{\begingroup
+      \let\@vspace\@vspace@orig
+      \let\@vspacer\@vspacer@orig}{}{}%
+  }{}%
+}
 
 %    \end{macrocode}
 %
