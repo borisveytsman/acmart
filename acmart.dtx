@@ -256,7 +256,7 @@
 %\subsection{Invocation and options}
 %\label{sec:invocation}
 %
-% ACM is committed to prodicing accessible tagged PDF (see more
+% ACM is committed to producing accessible tagged PDF (see more
 % details in Section~\ref{sec:ug-tagging}).  Thus we recommend to
 % start the file with the \cs{DocumentMetadata} command,
 % \begin{verbatim}
@@ -314,7 +314,7 @@
 %
 % Two formats in Table~\ref{opts_format}, |acmengage| and |acmcp| are
 % used for special ACM publications.  They are described in
-% Secitons~\ref{sec:ug_engage} and~\ref{sec:ug_acmcp}
+% Sections~\ref{sec:ug_engage} and~\ref{sec:ug_acmcp}
 % below.  
 %
 % \begin{table}
@@ -390,8 +390,8 @@
 % author an idea of its size and the overall size of the paper but
 % overprints it with the phrase ``Unpublished working draft. Not for
 % distribution.'', which is also used as a watermark.  This option sets
-% |timestamp| and |review| to |true|, but thiss can be
-% overriden by setting these options to |false| \emph{after}
+% |timestamp| and |review| to |true|, but this can be
+% overridden by setting these options to |false| \emph{after}
 % setting |authordraft| to |true|.
 %
 % The option |balance| determines whether the last page in the two
@@ -428,7 +428,7 @@
 %     Section~\ref{sec:ug_topmatter})\\
 %     nonacm & false & Use the class typesetting options for
 %     a non-ACM document, which will not include the conference/journal
-%     header and footers.  Currenly such documents allow only a
+%     header and footers.  Currently such documents allow only a
 %     Creative Commons license.\\
 %     timestamp & false & Whether to put a time stamp in the
 %     footer of each page\\
@@ -683,7 +683,7 @@
 % Starting 2024, ACM no longer collects or print postal addresses of
 % the authors.  Thus the commands \cs{streetaddress} and
 % \cs{postcode}, present in the previous versions of the class, now
-% produce a warining.
+% produce a warning.
 %
 %
 % An example of the author block:
@@ -820,7 +820,7 @@
 % The macros \cs{acmVolume}, \cs{acmNumber}, \cs{acmArticle},
 % \cs{acmYear} and \cs{acmMonth} are inserted by the editor and set
 % the journal volume, issue, article number, year and month
-% corrspondingly.  The arguments of all these commands, including
+% correspondingly.  The arguments of all these commands, including
 % \cs{acmMonth}, is numerical.  For example,
 % \begin{verbatim}
 % \acmVolume{9}
@@ -1052,7 +1052,7 @@
 % you still need the \cs{setcopyright} command and (optionally)
 % \cs{copyrightyear} command to tell \TeX\ about the copyright owner and
 % year.  Also, you should be aware that due to the different sizes of
-% the permssion blocks for the printed version and authors' version,
+% the permission blocks for the printed version and authors' version,
 % the page breaks might be different too.
 %
 % \DescribeEnv{abstract}%
@@ -1982,7 +1982,7 @@
 % and remove the \verb|\citestyle{acmauthoryear}| command from the sources (if present).
 %
 % Then, in the preamble of your document you need to load the Bib\LaTeX\ package
-% and select the approriate bibliography style, as follows
+% and select the appropriate bibliography style, as follows
 % \begin{verbatim}
 % \RequirePackage[
 %  datamodel=acmdatamodel,
@@ -2122,7 +2122,7 @@
 % is not a trivial task.  Currently the authoritative word count is
 % done by translating the PDF to text and using |wc -w| on the
 % output.  Authors can use the package |texcount| (used by Overleaf)
-% to get an estimate of the word count.  To faciliate this one adds to the
+% to get an estimate of the word count.  To facilitate this one adds to the
 % beginning of the package metacomments
 % \begin{verbatim}
 % %TC:macro \cite [option:text,text]
@@ -2348,7 +2348,7 @@
 % \item[sigconf-authordraft:] A proceedings paper in the
 % |sigconf| format with the |authordraft| option selected.
 % \item[sigconf-i13n:] A proceedings paper in the
-% |sigconf| format with multilanguage titles and abstract.
+% |sigconf| format with multi-language titles and abstract.
 % \item[sigconf-lualatex:] A proceedings paper in the
 % |sigconf| format, Lua\LaTeX\ version.
 % \item[sigplan:] A proceedings paper in the |sigplan| format.
@@ -3315,7 +3315,7 @@
 %
 %
 % 
-% \changes{v1.83}{2022/02/19}{Use babel for multilanguage papers}
+% \changes{v1.83}{2022/02/19}{Use babel for multi-language papers}
 %    \begin{macrocode}
 \if@ACM@journal
   \renewcommand\keywordsname{Additional Key Words and Phrases}%
@@ -6599,7 +6599,7 @@
 % \begin{macro}{\maketitle}
 % \changes{v1.03}{2016/04/22}{Added special case of authorversion}
 % \changes{v1.07}{2016/05/03}{Corrected a bug with abstract footnotes}
-% \changes{v1.07}{2016/05/03}{Corrected a bug with permssion and
+% \changes{v1.07}{2016/05/03}{Corrected a bug with permission and
 % footnotes order}
 % \changes{v1.10}{2016/05/23}{Corrected a bug with doi in manuscript
 % and author vertsion,
@@ -7613,7 +7613,7 @@
 % for affiliations}
 % \changes{v2.18}{2026/05/29}{Email is now clickable}
 %   The |sigchi-a| version.  We put authors in the main text with
-%   no more than 2 authors per line, unless overriden.
+%   no more than 2 authors per line, unless overridden.
 %    \begin{macrocode}
 \def\@mkauthors@iv{%
 %    \end{macrocode}
