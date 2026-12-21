@@ -891,13 +891,14 @@
   maxcitenames=2,
   backref=false,
   sorting=nty,
-  halid=true,
-  swhid=true,
-  swlabels=true,
-  vcs=true,
-  license=false,
   language=american
   }
+
+\IfFileExists{software.bbx}
+  {\ExecuteBibliographyOptions{halid=true,swhid=true,swlabels=true,
+     vcs=true,license=false}}
+  {\PackageWarningNoLine{acmauthoryear}
+     {Install biblatex-software to format software entries}}
 
 % We use lowercase DOI
 
