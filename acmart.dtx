@@ -1458,11 +1458,10 @@
 % papers.  It is important to provide them a description of each
 % image used in the paper.
 %
-% There are two ways to include descriptions in the figures.
+% Use \cs{Description} for the HTML version produced by TAPS and the
+% |alt| key for a tagged PDF. Include both in the submission source.
 %
 % \DescribeMacro{\Description}%
-% The old way, that predates \LaTeX\ tagging project is based on the
-% \cs{Description} command.
 % The command \cs{Description}\oarg{short description}\marg{long
 % description} should be placed inside every \texttt{figure},
 % \texttt{teaserfigure} or \texttt{marginfigure} environment to
@@ -1480,9 +1479,13 @@
 % \end{figure}
 % \end{verbatim}
 %
-% The new way, which is switched on by the \cs{DocumentMetada} command
-% is based on the |alt| keyword for the \cs{includegraphics} command,
-% for example,
+% To check the HTML proof, inspect the image in a browser. Look for
+% the supplied description in the |alt| attribute or the element
+% linked by |aria-describedby|. See the SIGCHI guide at
+% \url{https://sigchi.org/resources/guides-for-authors/accessibility/}.
+%
+% With tagging enabled by \cs{DocumentMetadata}, use the |alt| key of
+% \cs{includegraphics} to set the alternative text in the PDF, for example,
 % \begin{verbatim}
 % \begin{figure}
 %   \centering
@@ -1493,6 +1496,15 @@
 %   \label{fig:voltage}
 % \end{figure}
 % \end{verbatim}
+% To inspect the PDF alternative text, open the PDF tag tree and
+% check the alternative text of the |Figure| tag. With MuPDF, the
+% following command shows the root of the tag tree. Follow the
+% |/K| entries to the |/Figure| structure element and read its
+% |/Alt| entry. MuPDF may display the value in hexadecimal.
+% \begin{verbatim}
+% mutool show paper.pdf trailer/Root/StructTreeRoot
+% \end{verbatim}
+%
 % At present the lack of descriptions generates a warning at
 % compilation.
 %
