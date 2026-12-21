@@ -3905,6 +3905,8 @@
 % float---and we want the guarantee they stay.
 %
 % We use |manyfoot| for layered footnotes instead.
+% Preserve the standard footnote placement when tagging selects a
+% different ordering for the column output box.
 %
 % \begin{macro}{\copyrightpermissionfootnoterule}
 % \changes{v1.12}{2016/05/30}{Added macro}
@@ -3922,6 +3924,11 @@
 \DeclareNewFootnote{authorsaddresses}
 \SelectFootnoteRule[2]{copyrightpermission}
 \DeclareNewFootnote{copyrightpermission}
+\IfDocumentMetadataT{%
+  \ifdefined\IfSocketPlugExistsT
+    \IfSocketPlugExistsT{build/column/outputbox}{footnotes-floats-legacy}{%
+      \AssignSocketPlug{build/column/outputbox}{footnotes-floats-legacy}}%
+  \fi}
 %    \end{macrocode}
 %
 %
