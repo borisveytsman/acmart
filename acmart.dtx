@@ -7531,6 +7531,8 @@
 % \changes{v1.73}{2020/09/07}{Check the presence of required elements
 % for affiliations}
 % \changes{v2.18}{2026/05/29}{Email is now clickable}
+% \changes{v2.23}{2026/12/30}{Typeset email with \cs{nolinkurl} again,
+% so that underscores in addresses work}
 % \changes{v1.78}{2021/05/16}{Unboxing \cs{mktitle@bx}}
 %   The |sigconf| version.  Here we use a centered design with each
 %   author in a separate box.
@@ -7575,10 +7577,10 @@
   \gdef\and{}}%
   \def\email##1##2{\ifx\@currentaffiliation\@empty
     \gdef\@currentaffiliation{\bgroup
-      \mathchardef\UrlBreakPenalty=10000\href{mailto:##2}{##2}\egroup}%
+      \mathchardef\UrlBreakPenalty=10000\href{mailto:##2}{\nolinkurl{##2}}\egroup}%
   \else
     \g@addto@macro\@currentaffiliation{\par\bgroup
-      \mathchardef\UrlBreakPenalty=10000\href{mailto:##2}{##2}\egroup}%
+      \mathchardef\UrlBreakPenalty=10000\href{mailto:##2}{\nolinkurl{##2}}\egroup}%
   \fi}%
   \def\affiliation##1##2{\ifx\@currentaffiliation\@empty
     \gdef\@currentaffiliation{%
@@ -7612,6 +7614,8 @@
 % \changes{v1.73}{2020/09/07}{Check the presence of required elements
 % for affiliations}
 % \changes{v2.18}{2026/05/29}{Email is now clickable}
+% \changes{v2.23}{2026/12/30}{Typeset email with \cs{nolinkurl} again,
+% so that underscores in addresses work}
 %   The |sigchi-a| version.  We put authors in the main text with
 %   no more than 2 authors per line, unless overriden.
 %    \begin{macrocode}
@@ -7648,9 +7652,9 @@
   \fi
   \gdef\and{}}%
   \def\email##1##2{\ifx\@currentaffiliation\@empty
-    \gdef\@currentaffiliation{\href{mailto:##2}{##2}}%
+    \gdef\@currentaffiliation{\href{mailto:##2}{\nolinkurl{##2}}}%
   \else
-    \g@addto@macro\@currentaffiliation{\par\href{mailto:##2}{##2}}%
+    \g@addto@macro\@currentaffiliation{\par\href{mailto:##2}{\nolinkurl{##2}}}%
   \fi}%
   \def\affiliation##1##2{\ifx\@currentaffiliation\@empty
     \gdef\@currentaffiliation{%
@@ -7683,6 +7687,8 @@
 % \changes{v2.06}{2024/04/13}{\cs{streetaddress} and \cs{postcode} now
 % produce warnings}
 % \changes{v2.18}{2026/05/29}{Email is now clickable}
+% \changes{v2.23}{2026/12/30}{Typeset email with \cs{nolinkurl} again,
+% so that underscores in addresses work}
 % Typesetting authors' addresses in the footnote style
 %    \begin{macrocode}
 \def\@mkauthorsaddresses{%
@@ -7705,7 +7711,7 @@
   \def\country##1{\unskip, ##1}%
   \def\and{\unskip; \gdef\@ACM@institution@separator{, }}%
   \def\@author##1{##1}%
-  \def\email##1##2{\unskip, \href{mailto:##2}{##2}}%
+  \def\email##1##2{\unskip, \href{mailto:##2}{\nolinkurl{##2}}}%
   \addresses
   \egroup}
 %    \end{macrocode}
